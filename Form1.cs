@@ -48,5 +48,32 @@ namespace Temperature_asssignment
 
 
         }
+
+        private void trckbar_Scroll(object sender, EventArgs e)
+        {
+            trckbar.Maximum = 100;
+            trckbar.Minimum = 0;
+            double celsiusTwo;
+            celsiusTwo = Convert.ToDouble(trckbar.Value);
+
+
+            if ( celsiusTwo< 0 || celsiusTwo <= 25)
+            {
+                imgintro.Image = Properties.Resources.cold;
+            }
+
+            else if (celsiusTwo >= 26 && celsiusTwo <= 40)
+            {
+                imgintro.Image = Properties.Resources.sun;
+            }
+            else if (celsiusTwo >= 100 || celsiusTwo >= 41)
+            {
+                imgintro.Image = Properties.Resources.hot;
+            }
+            else
+            {
+                imgintro.Image = Properties.Resources.error;
+            }
+        }
     }
 }
